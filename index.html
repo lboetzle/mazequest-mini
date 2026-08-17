@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MazeQuest Mini</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>MazeQuest&nbsp;Mini</h1>
+
+  <!-- Menu de démarrage -->
+  <section id="menu" class="panel">
+    <p class="tagline">Trouve la clé, coupe le courant de la grille, ramasse les gemmes et sors vivant.</p>
+    <button id="btn-play" class="primary">Jouer</button>
+    <button id="btn-help" class="ghost">Comment jouer</button>
+    <div id="help" class="help" hidden>
+      <ul>
+        <li>Déplace-toi avec les flèches, ZQSD/WASD ou la croix à l'écran.</li>
+        <li>🔑 La clé ouvre la porte verrouillée.</li>
+        <li>⏻ La plaque de pression rétracte la grille qui barre la sortie (cliquable aussi).</li>
+        <li>☠ Les pièges coûtent une vie — tu en as trois.</li>
+        <li>💎 Six gemmes à ramasser, deux sont cachées dans des détours.</li>
+      </ul>
+      <p id="best" class="best"></p>
+    </div>
+  </section>
+
+  <!-- Jeu -->
+  <section id="game" class="panel" hidden>
+    <div class="hud">
+      <span title="Gemmes">💎 <b id="hud-gems">0</b>/6</span>
+      <span title="Clé">🔑 <b id="hud-key">non</b></span>
+      <span title="Vies">❤ <b id="hud-lives">3</b></span>
+      <span title="Coups joués">👣 <b id="hud-moves">0</b></span>
+    </div>
+    <canvas id="board" width="600" height="440" aria-label="Labyrinthe"></canvas>
+    <p id="msg" class="msg">Bonne chance.</p>
+    <div class="pad">
+      <button data-dir="up" aria-label="Haut">▲</button>
+      <div>
+        <button data-dir="left" aria-label="Gauche">◀</button>
+        <button data-dir="down" aria-label="Bas">▼</button>
+        <button data-dir="right" aria-label="Droite">▶</button>
+      </div>
+    </div>
+    <button id="btn-restart" class="ghost">Recommencer le niveau</button>
+  </section>
+
+  <!-- Victoire -->
+  <section id="win" class="panel" hidden>
+    <h2>Niveau terminé</h2>
+    <p id="win-summary"></p>
+    <button id="btn-again" class="primary">Rejouer</button>
+    <button id="btn-menu" class="ghost">Menu</button>
+  </section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
